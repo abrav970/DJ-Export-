@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageSocial } from "@/lib/seo";
 import { Media } from "@/components/media/Media";
 import { Parallax } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
@@ -16,6 +17,12 @@ export const metadata: Metadata = {
   description:
     "DJ Export sources coffee, black pepper and cardamom from southern India and supplies them to importers, distributors, roasters and food companies internationally.",
   alternates: { canonical: "/about" },
+  ...pageSocial({
+    title: "About — An Indian Agricultural Export Company — DJ Export",
+    description:
+      "DJ Export sources coffee, black pepper and cardamom from southern India and supplies them to importers, distributors, roasters and food companies internationally.",
+    path: "/about",
+  }),
 };
 
 const pillars = [

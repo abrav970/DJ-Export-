@@ -7,7 +7,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { company, faqs } from "@/data/company";
-import { faqJsonLd, JsonLd } from "@/lib/seo";
+import { faqJsonLd, JsonLd, pageSocial } from "@/lib/seo";
 import { whatsappLink } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -15,6 +15,12 @@ export const metadata: Metadata = {
   description:
     "Send your product, grade, quantity and destination and our export team will respond with availability, packing options and terms.",
   alternates: { canonical: "/contact" },
+  ...pageSocial({
+    title: "Contact & Request a Quote — DJ Export",
+    description:
+      "Send your product, grade, quantity and destination and our export team will respond with availability, packing options and terms.",
+    path: "/contact",
+  }),
 };
 
 const channels = [

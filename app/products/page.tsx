@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageSocial } from "@/lib/seo";
 import { PageHero } from "@/components/sections/PageHero";
 import { ProductGrid } from "@/components/sections/ProductGrid";
 import { QuoteCta } from "@/components/sections/QuoteCta";
@@ -8,6 +9,12 @@ export const metadata: Metadata = {
   description:
     "Our export range: Indian Robusta and Arabica coffee, Tellicherry black pepper, and bold green cardamom — with specifications for each.",
   alternates: { canonical: "/products" },
+  ...pageSocial({
+    title: "Products — Indian Coffee, Black Pepper & Cardamom — DJ Export",
+    description:
+      "Our export range: Indian Robusta and Arabica coffee, Tellicherry black pepper, and bold green cardamom — with specifications for each.",
+    path: "/products",
+  }),
 };
 
 export default function ProductsPage() {

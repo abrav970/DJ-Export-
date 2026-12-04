@@ -5,7 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { company, siteConfig } from "@/data/company";
-import { JsonLd, organizationJsonLd } from "@/lib/seo";
+import { JsonLd, organizationJsonLd, socialImage } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -47,20 +47,13 @@ export const metadata: Metadata = {
     siteName: company.name,
     title: siteConfig.title,
     description: siteConfig.description,
-    images: [
-      {
-        url: "/brand/dj-export-logo.jpg",
-        width: 1024,
-        height: 1024,
-        alt: `${company.name} — ${company.tagline}`,
-      },
-    ],
+    images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
-    images: ["/brand/dj-export-logo.jpg"],
+    images: [socialImage.url],
   },
   robots: {
     index: true,
@@ -69,8 +62,12 @@ export const metadata: Metadata = {
   },
   alternates: { canonical: "/" },
   icons: {
-    icon: "/brand/dj-export-logo.jpg",
-    apple: "/brand/dj-export-logo.jpg",
+    // The vector mark scales to any tab size; iOS needs a raster, so the touch
+    // icon is the logo scaled to 180px with the design untouched.
+    icon: [{ url: "/brand/dj-export-mark.svg", type: "image/svg+xml" }],
+    apple: [
+      { url: "/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
 };
 

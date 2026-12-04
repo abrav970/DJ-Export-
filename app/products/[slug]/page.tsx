@@ -6,7 +6,7 @@ import { ProductDetail } from "@/components/product/ProductDetail";
 import { RelatedProducts } from "@/components/product/RelatedProducts";
 import { ButtonLink } from "@/components/ui/Button";
 import { getProductBySlug, getRelatedProducts, products } from "@/data/products";
-import { JsonLd, productJsonLd } from "@/lib/seo";
+import { JsonLd, pageSocial, productJsonLd } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -25,12 +25,11 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
     title,
     description: product.description,
     alternates: { canonical: `/products/${product.slug}` },
-    openGraph: {
+    ...pageSocial({
       title: `${title} — DJ Export`,
       description: product.description,
-      url: `/products/${product.slug}`,
-      type: "article",
-    },
+      path: `/products/${product.slug}`,
+    }),
   };
 };
 
