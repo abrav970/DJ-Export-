@@ -113,7 +113,7 @@ export const Origin = () => (
           />
 
           <Reveal delay={0.16}>
-            <p className="mt-6 max-w-md text-[1.0625rem] leading-[1.8] text-muted-dark">
+            <p className="mt-6 max-w-prose lg:max-w-md text-[1.0625rem] leading-[1.8] text-muted-dark">
               Pepper, coffee and cardamom from Wayanad — a highland district in
               the Western Ghats of Kerala, where elevation, shade canopy and a
               long monsoon shape what the crop becomes.
@@ -121,7 +121,7 @@ export const Origin = () => (
           </Reveal>
 
           <Reveal delay={0.24}>
-            <p className="mt-5 max-w-md text-[1.0625rem] leading-[1.8] text-muted-dark">
+            <p className="mt-5 max-w-prose lg:max-w-md text-[1.0625rem] leading-[1.8] text-muted-dark">
               We buy where the crop is grown and cured, close to the estates,
               rather than through a chain of intermediaries.
             </p>

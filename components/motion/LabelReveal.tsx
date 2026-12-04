@@ -13,6 +13,8 @@ type LabelRevealProps = {
   onLoad?: boolean;
   /** The drawn rule. Dropped where the label is one of a stepped series. */
   rule?: boolean;
+  /** Extra classes for the rule — e.g. to drop it where the label would wrap. */
+  ruleClassName?: string;
 };
 
 /**
@@ -31,6 +33,7 @@ export const LabelReveal = ({
   delay = 0,
   onLoad = false,
   rule = true,
+  ruleClassName,
 }: LabelRevealProps) => {
   const trigger = onLoad
     ? { animate: "visible" as const }
@@ -45,6 +48,7 @@ export const LabelReveal = ({
           className={cn(
             "h-px w-12 origin-left",
             tone === "dark" ? "bg-bronze-400" : "bg-bronze-600",
+            ruleClassName,
           )}
           initial={{ scaleX: 0 }}
           {...(onLoad

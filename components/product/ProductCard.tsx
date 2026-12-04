@@ -32,7 +32,7 @@ export const ProductCard = ({
     )}
   >
     {/* Roughly 55% of the card height — the photograph is the point */}
-    <RevealImage className="relative aspect-[4/3] w-full" delay={0.12 + index * 0.12}>
+    <RevealImage className="relative aspect-[4/3] w-full bg-ink-900/10" delay={0.12 + index * 0.12}>
       <div className="absolute inset-0 transition-transform duration-[1100ms] ease-[var(--ease-premium)] group-hover:scale-[1.05] group-hover:translate-x-[0.7%]">
         <Media
           slot={product.media.hero}

@@ -249,7 +249,7 @@ export const ProductSpecs = () => (
 
         <div className="lg:col-span-5">
           <Reveal y={18}>
-            <p className="max-w-sm text-[1.0625rem] leading-[1.8] text-muted-light">
+            <p className="max-w-prose lg:max-w-sm text-[1.0625rem] leading-[1.8] text-muted-light">
               Tell us the product, grade, quantity and destination port and we
               will come back with availability, packing and terms.
             </p>

@@ -18,7 +18,7 @@ export const Footer = () => (
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <LogoFull className="-ml-3 w-52" />
-          <p className="mt-5 max-w-sm text-[0.9375rem] leading-relaxed">
+          <p className="mt-5 max-w-prose lg:max-w-sm text-[0.9375rem] leading-relaxed">
             {company.shortDescription}
           </p>
         </div>

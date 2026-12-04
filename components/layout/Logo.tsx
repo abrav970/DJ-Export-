@@ -87,7 +87,7 @@ export const Logo = ({
         DJ EXPORT
       </span>
       {showTagline ? (
-        <span className="mt-1.5 text-[0.45rem] tracking-[0.22em] text-bronze-400/80 uppercase sm:text-[0.5rem] sm:tracking-[0.28em]">
+        <span className="mt-1.5 text-[0.5625rem] tracking-[0.22em] text-bronze-400/80 uppercase sm:text-[0.5625rem] sm:tracking-[0.28em]">
           {company.tagline}
         </span>
       ) : null}
