@@ -146,8 +146,24 @@ export const QuoteForm = ({ tone = "dark" }: { tone?: "dark" | "light" }) => {
   );
 
   const labelClass = cn(
-    "text-[0.6875rem] tracking-[0.22em] uppercase",
-    dark ? "text-cream-200/60" : "text-ink-700/70",
+    "text-xs font-medium tracking-[0.2em] uppercase",
+    dark ? "text-cream-200/80" : "text-ink-800",
+  );
+
+  /*
+   * Native <option> elements inherit the field's transparent background and
+   * its text colour, and the old per-option bg-ink-900 painted the same dark
+   * green behind dark text. The popup is a separate surface, so it gets its own
+   * explicit pair. Safari and iOS draw their own picker and ignore this, which
+   * is fine — it is readable there by default.
+   */
+  const optionClass = dark ? "bg-ink-900 text-cream-100" : "bg-[#F6F2E6] text-[#102B20]";
+  const placeholderOptionClass = dark ? "bg-ink-900 text-cream-200" : "bg-[#F6F2E6] text-[#4a5a4f]";
+  const emptyClass = dark ? "text-cream-200/60" : "text-[#4a5a4f]";
+  const selectClass = cn(
+    fieldClass,
+    "appearance-none bg-[length:12px] bg-[right_center] bg-no-repeat pr-6",
+    dark ? "[color-scheme:dark]" : "[color-scheme:light]",
   );
 
   if (status === "success") {
@@ -325,17 +341,17 @@ export const QuoteForm = ({ tone = "dark" }: { tone?: "dark" | "light" }) => {
           onChange={update("product")}
           aria-invalid={Boolean(errors.product)}
           aria-describedby={errors.product ? `${formId}-product-error` : undefined}
-          className={cn(fieldClass, "appearance-none bg-[length:12px] bg-[right_center] bg-no-repeat pr-6")}
+          className={cn(selectClass, !product && emptyClass)}
           style={{
             backgroundImage:
               "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c08a4e' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E\")",
           }}
         >
-          <option value="" className="bg-ink-900">
+          <option value="" className={placeholderOptionClass}>
             Select a product
           </option>
           {productOptions.map((option) => (
-            <option key={option.value} value={option.value} className="bg-ink-900">
+            <option key={option.value} value={option.value} className={optionClass}>
               {option.label}
             </option>
           ))}
@@ -374,17 +390,17 @@ export const QuoteForm = ({ tone = "dark" }: { tone?: "dark" | "light" }) => {
           name="packaging"
           value={values.packaging}
           onChange={update("packaging")}
-          className={cn(fieldClass, "appearance-none bg-[length:12px] bg-[right_center] bg-no-repeat pr-6")}
+          className={cn(selectClass, !values.packaging && emptyClass)}
           style={{
             backgroundImage:
               "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c08a4e' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E\")",
           }}
         >
-          <option value="" className="bg-ink-900">
+          <option value="" className={placeholderOptionClass}>
             No preference
           </option>
           {packagingOptions.map((option) => (
-            <option key={option} value={option} className="bg-ink-900">
+            <option key={option} value={option} className={optionClass}>
               {option}
             </option>
           ))}
@@ -432,7 +448,7 @@ export const QuoteForm = ({ tone = "dark" }: { tone?: "dark" | "light" }) => {
           <Button
             type="submit"
             size="lg"
-            variant={dark ? "primary" : "light"}
+            variant="gold"
             withArrow={status !== "submitting"}
             disabled={status === "submitting"}
           >

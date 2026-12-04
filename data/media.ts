@@ -62,7 +62,7 @@ export const media: Record<MediaSlot, MediaEntry> = {
     spec: "2:3 portrait, min 1600px. Close in under the canopy on a single bush in fruit — the step from landscape to crop. Dappled shade, deep greens, no colour grading. Documentary, not styled.",
   },
   plantation: {
-    src: "/images/hero/hero background.png",
+    src: "/images/hero/hero background.jpg",
     alt: "Coffee estate on a Western Ghats hillside at first light",
     spec: "3:4 portrait, min 1600px. Looking into the shade canopy onto coffee in fruit. Dappled natural light, no grading.",
     position: "55% 50%",
@@ -78,7 +78,7 @@ export const media: Record<MediaSlot, MediaEntry> = {
     spec: "4:5 portrait, min 1600px. Overhead macro of green beans filling the frame, raked side light for bean texture.",
   },
   "coffee-drying": {
-    src: "/images/process/coffee-drying.jpg",
+    src: "/images/process/coffee.jpg",
     alt: "Parchment coffee drying on a bamboo mat, husk separating from the bean",
     spec: "16:9, min 2000px. Drying beds or mats, hard daylight, hands welcome, faces not required.",
   },
@@ -111,7 +111,7 @@ export const media: Record<MediaSlot, MediaEntry> = {
     spec: "3:4 portrait, min 1600px. Macro of green capsules filling the frame. True natural green — do not saturate.",
   },
   harvest: {
-    src: "/images/process/harvest.jpg",
+    src: "/images/process/harvest-1.jpg",
     alt: "Cardamom being hand-picked into collection buckets in Wayanad, India",
     spec: "16:9, min 1800px. Documentary, not staged: real picking, real hands. No posed portraits.",
     position: "50% 45%",
@@ -132,7 +132,7 @@ export const media: Record<MediaSlot, MediaEntry> = {
     position: "50% 42%",
   },
   logistics: {
-    src: "/images/process/LOADING INTO CONTAINER.png",
+    src: "/images/process/bags.jpg",
     alt: "Marked sacks being loaded into a shipping container",
     spec: "16:9 landscape, min 2400px. Containers at port or a container being stuffed. Overcast or early light, documentary — no lens flare, no drone-stock look.",
     position: "50% 60%",
@@ -147,6 +147,18 @@ export const media: Record<MediaSlot, MediaEntry> = {
     src: "/images/sourcing/landscape.jpg",
     alt: "Mist moving across a forested hillside in Munnar, Kerala",
     spec: "3:4 portrait, min 1600px. Receding ridge lines with atmospheric haze separating the layers. First light, no built structures.",
+  },
+  /*
+    The About page's sourcing image only. It has its own slot so the shared
+    "plantation" frame (homepage, product galleries) is not changed with it.
+    Alt text describes the scene and claims no place or ownership; provenance
+    is not yet recorded in CREDITS.md.
+  */
+  "about-source": {
+    src: "/images/process/plantation.jpg",
+    alt: "Two people walking through a cardamom plantation, one reaching up to the leaves",
+    spec: "4:3 landscape, min 1600px. People at work among the crop under shade, documentary light.",
+    position: "55% 50%",
   },
 };
 

@@ -80,7 +80,7 @@ export default function AboutPage() {
                   distance={10}
                 >
                   <Media
-                    slot="plantation"
+                    slot="about-source"
                     sizes="(max-width: 1024px) 100vw, 45vw"
                     tone="dark"
                   />
