@@ -179,6 +179,27 @@
     /* Sticky header offset for in-page anchors */
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
+    /*
+      A thin, low-contrast scrollbar: still there for anyone who wants to drag
+      it, but no longer a bright bar down the edge of the dark and cream bands.
+    */
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--color-ink-900) 28%, transparent) transparent;
+  }
+
+  /* Browsers without the standard properties (older Safari, Chromium < 121). */
+  @supports not (scrollbar-width: thin) {
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: color-mix(in oklab, var(--color-ink-900) 28%, transparent);
+      border-radius: 8px;
+    }
   }
 
   /*
