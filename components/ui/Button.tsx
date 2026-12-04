@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "outline" | "ghost" | "ghostDark" | "light";
+type Variant = "primary" | "gold" | "outline" | "ghost" | "ghostDark" | "light";
 type Size = "md" | "lg";
 
 /**
@@ -27,6 +27,9 @@ const evenPadding: Record<Size, string> = {
 const variants: Record<Variant, string> = {
   primary:
     "bg-bronze-500 text-ink-950 border-[1.5px] border-bronze-200/70 hover:bg-bronze-400 hover:border-cream-50 active:translate-y-px",
+  /* Solid gold call to action for light surfaces — the enquiry form's submit. */
+  gold:
+    "bg-[#C6A45A] text-[#102B20] font-semibold border-[1.5px] border-[#C6A45A] hover:bg-[#D2B26E] hover:border-[#D2B26E] hover:-translate-y-px active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#102B20]",
   outline:
     "border-[1.5px] border-bronze-500/45 text-bronze-200 hover:border-bronze-300 hover:bg-bronze-500/10",
   light:

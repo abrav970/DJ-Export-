@@ -4,6 +4,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
 import { Faq } from "@/components/sections/Faq";
 import { PageHero } from "@/components/sections/PageHero";
+import { CopyEmail } from "@/components/ui/CopyEmail";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { company, faqs } from "@/data/company";
 import { faqJsonLd, JsonLd } from "@/lib/seo";
@@ -87,6 +88,7 @@ export default function ContactPage() {
                     >
                       {channel.value}
                     </a>
+                    {channel.label === "Email" ? <CopyEmail value={channel.value} /> : null}
                   </StaggerItem>
                 ))}
               </StaggerGroup>
@@ -111,7 +113,7 @@ export default function ContactPage() {
             <div className="lg:col-span-7">
               <Reveal y={28}>
                 <div className="rounded-[var(--radius-card)] border border-ink-900/12 bg-cream-100 p-7 sm:p-10 lg:p-12">
-                  <h2 className="font-display text-[1.75rem] leading-tight text-ink-900">
+                  <h2 className="font-display text-[2.25rem] leading-[1.1] font-medium tracking-[-0.01em] text-ink-950 sm:text-[2.75rem]">
                     Request a Quote
                   </h2>
                   <p className="mt-3 max-w-md text-[0.9375rem] leading-relaxed text-muted-light">

@@ -42,7 +42,8 @@ export type MediaSlot =
   | "packing"
   | "logistics"
   | "port"
-  | "landscape";
+  | "landscape"
+  | "about-source";
 
 export type Specification = {
   label: string;
