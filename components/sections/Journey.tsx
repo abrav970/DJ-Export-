@@ -265,7 +265,7 @@ export const Journey = () => {
                     <Reveal delay={0.16}>
                       <p
                         className={cn(
-                          "mt-5 max-w-sm text-[1.0625rem] leading-[1.8]",
+                          "mt-5 max-w-prose lg:max-w-prose lg:max-w-sm text-[1.0625rem] leading-[1.8]",
                           light ? "text-muted-light" : "text-muted-dark",
                         )}
                       >

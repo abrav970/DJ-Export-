@@ -204,7 +204,7 @@ export const Hero = ({ media, hills }: HeroProps) => {
         matchMedia during render would emit different markup on each side.
       */
       style={{ ["--hero-scene" as string]: `${scene.hero}svh` }}
-      className="relative min-h-[100svh] xl:h-[var(--hero-scene)]"
+      className="relative xl:h-[var(--hero-scene)]"
     >
       <div
         /*
@@ -222,7 +222,7 @@ export const Hero = ({ media, hills }: HeroProps) => {
           scene's travel is `--hero-scene` minus this panel and a panel that
           grew would silently retime the whole sequence.
         */
-        className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink-950 xl:h-[100svh] xl:sticky xl:top-0"
+        className="relative isolate flex flex-col overflow-hidden bg-ink-950 xl:h-[100svh] xl:sticky xl:top-0"
       >
         {/* ------------------------------------------------------ far ------
           Not rendered below xl at all, so a phone never pays for a plate it
@@ -291,7 +291,7 @@ export const Hero = ({ media, hills }: HeroProps) => {
         <div
           ref={productRef}
           data-parallax-layer
-          className="order-2 z-0 aspect-[16/9] w-full shrink-0 xl:absolute xl:inset-0 xl:order-none xl:aspect-auto"
+          className="order-2 z-0 aspect-[3/2] w-full shrink-0 sm:aspect-[16/9] xl:absolute xl:inset-0 xl:order-none xl:aspect-auto"
         >
           <motion.div
             data-reveal
@@ -356,10 +356,10 @@ export const Hero = ({ media, hills }: HeroProps) => {
             16:9 band in normal flow and bottom-alignment is what keeps it tight
             to the photograph.
           */
-          className="relative z-10 order-1 flex flex-1 items-end pt-24 pb-8 xl:order-none xl:items-center xl:pt-0 xl:pb-0"
+          className="relative z-10 order-1 flex flex-1 items-end pt-28 pb-8 sm:pt-32 sm:pb-10 xl:order-none xl:items-center xl:pt-0 xl:pb-0"
         >
           <div className="container-x w-full">
-            <LabelReveal tone="dark" onLoad delay={0.55}>
+            <LabelReveal tone="dark" onLoad delay={0.55} ruleClassName="max-[360px]:hidden">
               Wayanad · Kerala · India
             </LabelReveal>
 
@@ -396,7 +396,7 @@ export const Hero = ({ media, hills }: HeroProps) => {
               29px per line, and stacking these would put the block through the
               pepper bowl's rim at every viewport under 800px tall.
             */}
-            <div className="mt-[clamp(1rem,1.6vw,2rem)] flex max-w-none flex-col sm:max-w-[min(58rem,76vw)] gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
+            <div className="mt-[clamp(1rem,1.6vw,2rem)] flex max-w-none flex-col gap-5 lg:max-w-[min(58rem,76vw)] lg:flex-row lg:items-end lg:justify-between lg:gap-10">
               {/*
                 Opaque cream-200, not `.text-muted-dark`.
 
@@ -411,7 +411,7 @@ export const Hero = ({ media, hills }: HeroProps) => {
               */}
               <motion.p
                 data-reveal
-                className="max-w-none sm:max-w-[min(27rem,36vw)] text-[clamp(0.9375rem,1.1vw,1.1875rem)] leading-[1.65] text-cream-200"
+                className="max-w-none lg:max-w-[min(27rem,36vw)] text-[clamp(0.9375rem,1.1vw,1.1875rem)] leading-[1.65] text-cream-200"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, ease: easePremium, delay: 1.14 }}
@@ -430,7 +430,7 @@ export const Hero = ({ media, hills }: HeroProps) => {
                 <ButtonLink href="/contact#quote" withArrow>
                   Request a Quote
                 </ButtonLink>
-                <ButtonLink href="/products" variant="ghostDark">
+                <ButtonLink href="/products" variant="ghostDark" className="max-lg:justify-start max-lg:px-0">
                   Explore products
                 </ButtonLink>
               </motion.div>

@@ -61,7 +61,7 @@ export const QuoteCta = ({
         />
 
         <Reveal delay={0.1}>
-          <p className="mt-6 max-w-md text-[1.0625rem] leading-[1.8] text-muted-dark">
+          <p className="mt-6 max-w-prose lg:max-w-md text-[1.0625rem] leading-[1.8] text-muted-dark">
             Tell us the product, grade, quantity and destination port. We reply
             with what is available, how it will be packed and the terms we can offer.
           </p>

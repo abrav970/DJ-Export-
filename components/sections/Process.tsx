@@ -100,7 +100,7 @@ export const Process = () => {
                       <h3 className="mt-4 font-display text-[2.5rem] leading-tight text-ink-900">
                         {step.title}
                       </h3>
-                      <p className="mt-4 max-w-md text-[1.0625rem] leading-[1.75] text-muted-light">
+                      <p className="mt-4 max-w-prose lg:max-w-md text-[1.0625rem] leading-[1.75] text-muted-light">
                         {step.description}
                       </p>
                     </div>

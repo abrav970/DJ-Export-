@@ -324,7 +324,7 @@ const SequenceType = ({ items }: { items: SequenceItem[] }) => {
 
           <motion.p
             data-reveal
-            className="mt-5 max-w-sm text-[1.0625rem] leading-[1.8] text-muted-light"
+            className="mt-5 max-w-prose lg:max-w-prose lg:max-w-sm text-[1.0625rem] leading-[1.8] text-muted-light"
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: easePremium, delay: 0.26 }}

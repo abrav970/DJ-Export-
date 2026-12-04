@@ -468,7 +468,13 @@
   */
   html:not([data-motion="full"]) [data-hero-scene] {
     height: auto !important;
-    min-height: 100svh !important;
+  }
+  /* The one-screen floor is the xl pinned composition's; below it the section
+     takes its content height, as in the default (motion) state. */
+  @media (min-width: 1280px) {
+    html:not([data-motion="full"]) [data-hero-scene] {
+      min-height: 100svh !important;
+    }
   }
 
   /*

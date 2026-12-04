@@ -14,8 +14,8 @@ const base =
   "group relative inline-flex items-center justify-between gap-6 rounded-[var(--radius-control)] font-medium tracking-wide transition-[background-color,color,border-color,transform] duration-500 ease-[var(--ease-premium)] disabled:cursor-not-allowed disabled:opacity-60";
 
 const sizes: Record<Size, string> = {
-  md: "py-3 ps-5 pe-4 text-[0.8125rem]",
-  lg: "py-4 ps-7 pe-5 text-sm",
+  md: "min-h-11 py-3 ps-5 pe-4 text-sm",
+  lg: "min-h-12 py-4 ps-7 pe-5 text-sm",
 };
 
 /** Applied only when the button has no trailing arrow to balance. */

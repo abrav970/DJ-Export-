@@ -187,7 +187,7 @@ export const ProductStory = () => (
                 />
 
                 <Reveal delay={0.2}>
-                  <p className="mt-5 max-w-sm text-[1.0625rem] leading-[1.8] text-muted-light">
+                  <p className="mt-5 max-w-prose lg:max-w-prose lg:max-w-sm text-[1.0625rem] leading-[1.8] text-muted-light">
                     {product.tagline}
                   </p>
                 </Reveal>

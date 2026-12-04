@@ -123,13 +123,13 @@ export const Header = () => {
               <span aria-hidden="true" className="relative block h-3.5 w-6">
                 <span
                   className={cn(
-                    "absolute left-0 block h-px w-full bg-cream-100 transition-transform duration-400 ease-[var(--ease-premium)]",
+                    "absolute left-0 block h-[2px] w-full bg-cream-100 transition-transform duration-400 ease-[var(--ease-premium)]",
                     menuOpen ? "top-1.5 rotate-45" : "top-0",
                   )}
                 />
                 <span
                   className={cn(
-                    "absolute left-0 block h-px bg-cream-100 transition-all duration-400 ease-[var(--ease-premium)]",
+                    "absolute left-0 block h-[2px] bg-cream-100 transition-all duration-400 ease-[var(--ease-premium)]",
                     menuOpen ? "top-1.5 w-full -rotate-45" : "top-3 w-2/3",
                   )}
                 />
