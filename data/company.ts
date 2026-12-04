@@ -121,7 +121,7 @@ export const company = {
 
   contact: {
     // PLACEHOLDER — replace with the live business details
-    email: "connect.djexport@gmail.com",
+    email: "official@djexportglobal.com",
     phone: "+91 85905 14834",
     whatsapp: "+91 85905 14834",
     /** Digits only, used to build the wa.me link */
