@@ -1,8 +1,55 @@
+import type { Metadata } from "next";
 import { company, siteConfig } from "@/data/company";
 import type { Product } from "@/data/products";
 
 export const absoluteUrl = (path = "/"): string =>
   new URL(path, siteConfig.url).toString();
+
+/**
+ * The share image. Next replaces — it does not merge — a route's `openGraph`
+ * and `twitter` objects, so any route that sets its own must carry the image
+ * itself. Keeping it here means there is one place to swap it for a wide photo.
+ */
+export const socialImage = {
+  url: "/brand/dj-export-logo.jpg",
+  width: 1024,
+  height: 1024,
+  alt: `${company.name} — ${company.tagline}`,
+};
+
+/**
+ * Open Graph and Twitter metadata for one route. Without this a page inherits
+ * the homepage's title, description and `og:url` from the root layout, so every
+ * shared link would be previewed as the homepage.
+ */
+export const pageSocial = ({
+  title,
+  description,
+  path,
+  type = "website",
+}: {
+  /** Full title as it should appear in a preview, brand suffix included. */
+  title: string;
+  description: string;
+  path: string;
+  type?: "website" | "article";
+}): Pick<Metadata, "openGraph" | "twitter"> => ({
+  openGraph: {
+    type,
+    locale: siteConfig.locale,
+    siteName: company.name,
+    url: path,
+    title,
+    description,
+    images: [socialImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [socialImage.url],
+  },
+});
 
 /** Organization / exporter schema used site-wide. */
 export const organizationJsonLd = () => ({
